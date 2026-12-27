@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Perfect 10: Echo">
+<meta property="og:description" content="تقدر تعيد الرسمة من الذاكرة؟ · Can you redraw it from memory?">
+<meta property="og:image" content="https://perfect10echo.github.io/icon.png">
+<title>Perfect 10: Echo</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(#2b2265,#100f2a);color:#fff9ec;font:600 17px/1.6 'Segoe UI',Tahoma,Arial,sans-serif;text-align:center}
+main{width:100%;max-width:400px;display:grid;gap:14px}
+img{width:128px;height:128px;border-radius:29px;margin:auto}
+h1{font-size:28px;line-height:1.3;margin:6px 0 0}
+p{margin:0;color:#d6d0f5}
+button{font:inherit;padding:15px;border-radius:18px;border:1px solid #ffffff30;background:#292753;color:inherit;cursor:pointer}
+#get{background:#d3ff59;color:#17132e;font-weight:800;font-size:19px;border:0}
+button:disabled{opacity:.6;cursor:default}
+[hidden]{display:none}
+</style>
+<main><img src="icon.png" alt=""><h1></h1><p id="sub"></p><button id="get"></button><button id="open"></button><p id="tip"></p></main>
+<script>
+// Set after App Store release: https://apps.apple.com/app/id6852817258
+const store=''
+const ar=navigator.language.startsWith('ar'),t=(a,b)=>ar?a:b,$=id=>document.getElementById(id)
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr'
+function draw(){
+ const hash=location.hash,challenge=/^#[DP]10\.[\w.-]+END$/.test(hash),reply=/\.[012]END$/.test(hash)
+ document.querySelector('h1').textContent=!challenge?'Perfect 10: Echo':reply?t('صاحبك ردّ على تحدّيك!','Your friend replied!'):t('صاحبك يتحدّاك!','Your friend challenged you!')
+ $('sub').textContent=t('شوف الرسمة لثواني، وارسمها من الذاكرة.','See a drawing for a moment, then redraw it from memory.')
+ $('get').textContent=store?t('حمّل اللعبة','Get the game'):t('قريبًا في App Store','Coming soon to the App Store')
+ $('get').disabled=!store
+ $('open').textContent=t('اللعبة عندي، افتح التحدّي','I have the game, open it')
+ $('open').hidden=!challenge
+ $('tip').textContent=t('بعد التحميل افتح اللعبة واضغط «لصق»، ويبدأ التحدّي.','After installing, open the game and tap Paste to start.')
+ $('tip').hidden=!challenge||!store
+ $('open').onclick=()=>location.href='perfectten://echo'+hash
+ $('get').onclick=async()=>{
+  if(challenge)try{await navigator.clipboard.writeText(location.href)}catch{}
+  location.href=store
+ }
+}
+addEventListener('hashchange',draw);draw()
+</script></html>
